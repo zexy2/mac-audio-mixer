@@ -17,3 +17,10 @@ jobs:
 
       - name: Build release products
         run: swift build -c release
+
+      - name: Validate local app bundle
+        run: |
+          ./Scripts/build-app.sh
+          codesign --verify --deep --strict build/MacMixer.app
+          plutil -lint Resources/Info.plist
+          plutil -lint build/MacMixer.app/Contents/Info.plist

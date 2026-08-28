@@ -11,3 +11,4 @@ This is the initial development baseline, not a notarized public distribution re
 - Application icons, helper-process grouping, profile persistence, and default-output tracking.
 - Separate OS-level Chrome instance support and opt-in local profile migration.
 - Deterministic unit tests, fake audio backends, local `.app` packaging, and macOS CI.
+- Portable build-path resolution, self-process exclusion, format diagnostics, and compatibility documentation.
