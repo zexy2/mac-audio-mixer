@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use MacMixer, please cite it as follows."
+title: "MacMixer"
+type: software
+version: "0.1.0"
+authors:
+  - name: "Zeki Akgül"
+license: MIT
+keywords:
+  - macOS
+  - Core Audio
+  - audio mixer
+  - SwiftUI

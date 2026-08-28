@@ -1,0 +1,44 @@
+name: Feature request
+description: Propose a focused improvement to MacMixer.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the proposal scoped. Features must preserve the realtime audio, privacy, and no-driver boundaries unless the project explicitly changes them.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What user problem exists today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the smallest useful behavior and how a user would verify it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Privacy, audio, and maintenance trade-offs
+      description: Note permission changes, realtime implications, device limitations, or added support cost.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched for duplicate requests.
+          required: true
+        - label: This request does not require sharing private audio or browser data.
+          required: true

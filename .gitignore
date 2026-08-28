@@ -1,0 +1,8 @@
+.build/
+build/
+graphify-out/
+.swiftpm/
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate

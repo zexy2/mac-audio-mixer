@@ -1,0 +1,79 @@
+name: Bug report
+description: Report a reproducible defect in the app, engine, packaging, or documentation.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach audio recordings, Chrome profile folders, cookies, tokens, or unredacted local paths. For security issues, use SECURITY.md instead.
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and architecture
+      placeholder: macOS 14.2, Apple silicon
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MacMixer version or commit
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: output
+    attributes:
+      label: Output device
+      placeholder: MacBook Pro Speakers, Galaxy Buds2, or HDMI
+    validations:
+      required: true
+  - type: dropdown
+    id: permission
+    attributes:
+      label: System Audio Recording permission
+      options:
+        - Enabled
+        - Disabled
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the application, output route, and exact interaction sequence.
+      placeholder: |
+        1. Start...
+        2. Open...
+        3. Change...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics
+      description: Paste relevant status text or probe output. Remove usernames, private paths, device identifiers, and browser data.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched for duplicate issues.
+          required: true
+        - label: I have removed private audio, browser data, credentials, and unredacted local paths.
+          required: true
