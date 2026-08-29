@@ -310,7 +310,7 @@ final class MixerStore: ObservableObject {
         isPreparingChrome = true
         chromeSetupStatus = "Chrome profilleri kopyalanıyor…"
 
-        Task.detached(priority: .userInitiated) { [weak self] in
+        let work = Task.detached(priority: .userInitiated) { () -> String? in
             do {
                 guard !Self.isChromeRunning else {
                     throw ChromeProfileError.chromeMustBeClosed
@@ -324,17 +324,22 @@ final class MixerStore: ObservableObject {
                     try Self.launchChromeInstance(plan, applicationURL: chromeApplicationURL)
                 }
 
-                await MainActor.run {
-                    self?.isPreparingChrome = false
-                    self?.chromeSetupPlans = []
-                    self?.chromeSetupStatus = "\(plans.count) ayrı Chrome instance başlatıldı."
-                    self?.refresh()
-                }
+                return nil
             } catch {
-                await MainActor.run {
-                    self?.isPreparingChrome = false
-                    self?.chromeSetupStatus = error.localizedDescription
-                }
+                return error.localizedDescription
+            }
+        }
+
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            if let message = await work.value {
+                self.isPreparingChrome = false
+                self.chromeSetupStatus = message
+            } else {
+                self.isPreparingChrome = false
+                self.chromeSetupPlans = []
+                self.chromeSetupStatus = "\(plans.count) ayrı Chrome instance başlatıldı."
+                self.refresh()
             }
         }
     }
