@@ -1,5 +1,7 @@
 # MacMixer
 
+[![CI](https://github.com/zexy2/mac-audio-mixer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zexy2/mac-audio-mixer/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zexy2/mac-audio-mixer)](https://github.com/zexy2/mac-audio-mixer/releases)
 ![macOS 14.2+](https://img.shields.io/badge/macOS-14.2%2B-111827?logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6.0-F05138?logo=swift&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-2563eb.svg)
